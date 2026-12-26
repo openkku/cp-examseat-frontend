@@ -1,7 +1,7 @@
 # ----------------------------
 # Stage 1: Install dependencies
 # ----------------------------
-FROM oven/bun:1.4-alpine AS deps
+FROM oven/bun:1.5-alpine AS deps
 
 WORKDIR /app
 
@@ -12,7 +12,7 @@ RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lock
 # ----------------------------
 # Stage 2: Build the Next.js app
 # ----------------------------
-FROM oven/bun:1.4-alpine AS builder
+FROM oven/bun:1.5-alpine AS builder
 
 WORKDIR /app
 
@@ -31,7 +31,7 @@ RUN --mount=type=cache,target=/app/.next/cache bun --bun run build
 # ----------------------------
 # Stage 3: Final Production Image (standalone server)
 # ----------------------------
-FROM oven/bun:1.4-alpine AS runner
+FROM oven/bun:1.5-alpine AS runner
 
 WORKDIR /app
 
